@@ -54,6 +54,7 @@ async function askStudyBuddy() {
   finally { ask.disabled = false; ask.innerHTML = 'Get help <span>→</span>'; }
 }
 document.querySelector('#change-survey').addEventListener('click', () => { welcome.hidden = false; });
+document.querySelector('#reset-chat').addEventListener('click', () => { const chat = activeConversation(); chat.title = 'New conversation'; chat.messages = []; question.value = ''; errorBox.hidden = true; saveState(); renderConversationList(); renderMessages(); });
 document.querySelector('#new-conversation').addEventListener('click', () => { const chat = { id: crypto.randomUUID(), title: 'New conversation', messages: [] }; studyState.conversations.unshift(chat); studyState.activeConversationId = chat.id; saveState(); renderConversationList(); renderMessages(); question.value = ''; });
 ask.addEventListener('click', askStudyBuddy);
 question.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); askStudyBuddy(); } });
