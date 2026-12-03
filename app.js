@@ -49,7 +49,7 @@ async function askStudyBuddy() {
   chat.messages.push({ role: 'user', content: text });
   saveState(); renderConversationList();
   ask.disabled = true; ask.innerHTML = 'Thinking… <span class="spinner">◌</span>'; errorBox.hidden = true; answerTitle.textContent = 'Thinking it through…'; answer.className = 'answer thinking'; answer.innerHTML = '<p>StudyBuddy is reading your question and planning a helpful first step.</p>';
-  try { const response = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: text, profile: studyState.profile || {}, history: chat.messages.slice(0, -1) }) }); const data = await response.json(); if (data.error) throw data.error; chat.messages.push({ role: 'assistant', content: data.answer }); saveState(); renderMessages(); }
+  try { const response = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: text, profile: studyState.profile || {}, history: chat.messages.slice(0, -1) }) }); const data = await response.json(); if (data.error) throw data.error; chat.messages.push({ role: 'assistant', content: data.answer }); question.value = ''; saveState(); renderMessages(); }
   catch (error) { chat.messages.pop(); saveState(); errorBox.textContent = error.message || 'Please check the internet and try again.'; errorBox.hidden = false; renderMessages(); }
   finally { ask.disabled = false; ask.innerHTML = 'Get help <span>→</span>'; }
 }
