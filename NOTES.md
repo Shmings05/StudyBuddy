@@ -18,7 +18,7 @@ OpenAI model with “luna” in its name: gpt-5.6-luna
 - Students can ask the AI a homework question and press Enter or Get help.
 - Follow-up questions now keep the conversation visible and send earlier turns to the AI.
 - Students can create multiple named conversations and switch between them; each conversation is saved in browser localStorage.
-- Add `?reset=1` to the local URL to show the welcome screen again while keeping conversations.
+- Add `?reset=1` to the local URL to show the welcome screen again with a new empty conversation.
 - Students complete a short start-up survey for grade, subject, and learning style (steps, examples, simple words, or visual help).
 - The page shows Thinking… and prevents duplicate requests.
 - The AI gives a hint or small step first instead of directly handing over the answer.

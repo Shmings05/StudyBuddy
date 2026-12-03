@@ -5,7 +5,14 @@ const answerTitle = document.querySelector('#answer-title');
 const errorBox = document.querySelector('#error');
 const studyState = window.studyStorage.loadStudyState();
 const resetRequested = new URLSearchParams(window.location.search).has('reset');
-if (resetRequested) { delete studyState.profile; window.studyStorage.saveStudyState(studyState); }
+if (resetRequested) {
+  delete studyState.profile;
+  const freshConversation = { id: crypto.randomUUID(), title: 'New conversation', messages: [] };
+  studyState.conversations ||= [];
+  studyState.conversations.unshift(freshConversation);
+  studyState.activeConversationId = freshConversation.id;
+  window.studyStorage.saveStudyState(studyState);
+}
 const welcome = document.querySelector('#welcome');
 const landing = document.querySelector('#landing');
 const survey = document.querySelector('#survey');
