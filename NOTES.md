@@ -19,7 +19,7 @@ OpenAI model with “luna” in its name: gpt-5.6-luna
 - Follow-up questions now keep the conversation visible and send earlier turns to the AI.
 - Students can create multiple named conversations and switch between them; each conversation is saved in browser localStorage.
 - Add `?reset=1` to the local URL to show the welcome screen again with a new empty conversation.
-- Students complete a short start-up survey for grade, subject, and learning style (steps, examples, simple words, or visual help).
+- Students complete a colorful start-up survey for grade, subject, and learning style, with choices for steps, examples, simple words, visuals, notes, audio, practice, or discussion.
 - The page shows Thinking… and prevents duplicate requests.
 - The AI gives a hint or small step first instead of directly handing over the answer.
 - The AI receives this brief as its system instructions, with the key kept on the server.
