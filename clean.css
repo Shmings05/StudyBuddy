@@ -1,5 +1,6 @@
 body{background:#fff8f1;color:#24313a;font-family:"Trebuchet MS","Avenir Next",sans-serif}
 .shell{max-width:1040px;padding:54px 24px 76px}
+.header-actions{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.settings-panel{margin-bottom:18px;padding:20px;background:#fffdf8;border:1px solid #eadfce;border-radius:18px}.settings-form{display:flex;gap:14px;align-items:end;margin-top:15px}.settings-form label{display:grid;gap:6px;font-weight:700;font-size:13px}.settings-form select,.settings-form input{padding:10px;border:1px solid #dcd3c8;border-radius:10px;background:#fff;color:var(--ink);font:inherit}
 .hero{margin-bottom:34px;align-items:flex-start}
 .logo{width:48px;height:48px;border-radius:14px;font-size:24px}
 h1,h2{font-family:"Trebuchet MS","Avenir Next",sans-serif}
@@ -22,3 +23,4 @@ textarea:focus{border-color:#6fa9a8;box-shadow:0 0 0 3px #dcefed}
 .tip-row>div{padding:14px;border-radius:12px;background:#f4f7f4}
 .change-survey{margin-top:3px;font-size:12px}
 @media(max-width:760px){.shell{padding:30px 15px 48px}.hero{gap:12px}.hero .change-survey{margin-left:auto}.card{padding:20px}.tip-row{grid-template-columns:1fr}.welcome-card{padding:25px}.welcome-card h1{font-size:34px}}
+@media(max-width:760px){.header-actions{width:100%;margin-left:0;justify-content:flex-start}.settings-form{display:grid;align-items:stretch}}

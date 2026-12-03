@@ -2,6 +2,14 @@
 <html lang="en">
   <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>StudyBuddy</title><link rel="stylesheet" href="styles.css" /><link rel="stylesheet" href="survey.css" /><link rel="stylesheet" href="clean.css" /></head>
 <body>
+  <section id="signin" class="welcome-screen">
+    <div class="welcome-card landing-card">
+      <div class="logo">✦</div><p class="eyebrow">STUDYBUDDY</p><h1>Sign in to start learning</h1>
+      <p class="muted">Use a nickname for this demo. No password or real account is needed.</p>
+      <form id="signin-form" class="survey-form"><label>Your nickname<input id="nickname" required maxlength="30" placeholder="Example: Alex" /></label><button class="primary" type="submit">Sign in <span>→</span></button></form>
+      <p class="tiny">Your profile stays on this computer for now.</p>
+    </div>
+  </section>
   <section id="landing" class="welcome-screen">
     <div class="welcome-card landing-card">
       <div class="logo">✦</div>
@@ -28,7 +36,8 @@
     </div>
   </section>
   <main class="shell">
-    <header class="hero"><div class="logo">✦</div><div><p class="eyebrow">YOUR PATIENT STUDY PARTNER</p><h1>StudyBuddy</h1><p class="subtitle">Understand the work. Build confidence. Keep learning.</p></div><button id="change-survey" class="change-survey">Change survey</button></header>
+    <header class="hero"><div class="logo">✦</div><div><p class="eyebrow">YOUR PATIENT STUDY PARTNER</p><h1>StudyBuddy</h1><p id="profile-greeting" class="subtitle">Understand the work. Build confidence. Keep learning.</p></div><div class="header-actions"><button id="profile-button" class="change-survey">Profile</button><button id="settings-button" class="change-survey">Settings</button><button id="change-survey" class="change-survey">Change survey</button></div></header>
+    <section id="settings-panel" class="settings-panel" hidden><div class="conversation-heading"><div><p class="eyebrow">YOUR PROFILE</p><h2>Settings</h2></div><button id="close-settings" class="change-survey">Close</button></div><form id="settings-form" class="settings-form"><label>Grade level<select id="settings-grade" required><option>Kindergarten</option><option>1st grade</option><option>2nd grade</option><option>3rd grade</option><option>4th grade</option><option>5th grade</option><option>6th grade</option><option>7th grade</option><option>8th grade</option><option>9th grade</option><option>10th grade</option><option>11th grade</option><option>12th grade</option></select></label><label>Learning style<select id="settings-style" required><option value="steps">Small steps and hints</option><option value="examples">Examples and practice</option><option value="simple">Simple words and short explanations</option><option value="visual">Pictures, symbols, and diagrams</option><option value="reading">Reading and writing notes</option><option value="audio">Hearing it explained out loud</option><option value="practice">Trying it myself first</option><option value="discussion">Talking it through with someone</option></select></label><button class="primary" type="submit">Save settings <span>✓</span></button></form></section>
     <section class="conversation-panel"><div class="conversation-heading"><div><p class="eyebrow">YOUR STUDY SPACE</p><h2>Conversations</h2></div><div class="conversation-actions"><button id="reset-chat" class="reset-chat">Reset chat</button><button id="new-conversation" class="new-conversation">＋ New</button></div></div><div id="conversation-list" class="conversation-list"></div></section>
     <section class="notice"><strong>Study tip:</strong> StudyBuddy gives hints and steps so you can learn—not just copy an answer.</section>
     <section class="grid">

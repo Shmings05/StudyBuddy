@@ -4,6 +4,9 @@ const answer = document.querySelector('#answer');
 const answerTitle = document.querySelector('#answer-title');
 const errorBox = document.querySelector('#error');
 const studyState = window.studyStorage.loadStudyState();
+const signin = document.querySelector('#signin');
+const signinForm = document.querySelector('#signin-form');
+const settingsPanel = document.querySelector('#settings-panel');
 const resetRequested = new URLSearchParams(window.location.search).has('reset');
 if (resetRequested) {
   delete studyState.profile;
@@ -23,6 +26,14 @@ studyState.activeConversationId ||= studyState.conversations[0].id;
 if (studyState.conversation?.length && !studyState.conversations[0].messages.length) studyState.conversations[0].messages = studyState.conversation;
 const activeConversation = () => studyState.conversations.find(item => item.id === studyState.activeConversationId) || studyState.conversations[0];
 if (studyState.profile) { welcome.hidden = true; landing.hidden = true; } else welcome.hidden = true;
+if (studyState.user) signin.hidden = true;
+else { landing.hidden = true; welcome.hidden = true; }
+if (studyState.user) document.querySelector('#profile-greeting').textContent = `Hi, ${studyState.user.name}! Let’s learn one step at a time.`;
+signinForm.addEventListener('submit', event => { event.preventDefault(); studyState.user = { name: document.querySelector('#nickname').value.trim() }; saveState(); signin.hidden = true; landing.hidden = false; });
+document.querySelector('#settings-button').addEventListener('click', () => { document.querySelector('#settings-grade').value = studyState.profile?.grade || '7th grade'; document.querySelector('#settings-style').value = studyState.profile?.style || 'steps'; settingsPanel.hidden = false; });
+document.querySelector('#profile-button').addEventListener('click', () => { settingsPanel.hidden = false; });
+document.querySelector('#close-settings').addEventListener('click', () => { settingsPanel.hidden = true; });
+document.querySelector('#settings-form').addEventListener('submit', event => { event.preventDefault(); studyState.profile ||= {}; studyState.profile.grade = document.querySelector('#settings-grade').value; studyState.profile.style = document.querySelector('#settings-style').value; saveState(); settingsPanel.hidden = true; });
 document.querySelector('#start-studybuddy').addEventListener('click', () => { landing.hidden = true; welcome.hidden = false; });
 function saveState() { window.studyStorage.saveStudyState(studyState); }
 function safeText(text) { return text.replace(/[&<>"']/g, character => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#039;' }[character])); }
