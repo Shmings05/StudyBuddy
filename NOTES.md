@@ -51,6 +51,9 @@ OpenAI model with “luna” in its name: gpt-5.6-luna
 - The user can suggest new features for the AI to improve the app.
 - The user can provide feedback on their experience using the app.
 
+## Competition readiness
+- Added README.md with the demo steps, safety plan, privacy limits, and Vercel setup.
+- Corrected BRIEF.md so the safety rules are clear and StudyBuddy is described as support for teachers, not a replacement.
+
 ## Next
-- Improve the learning-style survey with more questions and more saved study history.
 - Add a student-facing warning when an answer may need teacher checking.

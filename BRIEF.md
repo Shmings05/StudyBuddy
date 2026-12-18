@@ -7,11 +7,11 @@ Submission Deadline
 ## The problem
 - People in school struggle with all the work they have to do because it might be very hard and need a lot of help
 - Impact area: School and learning
-- Why it matters (impact): If my project works, then it would impact the kids who desperately need help on their class/homework. The teachers could just do their personal work and kids would just ask the bot what they need help with but the bot wouldn't give them an answer
-- Evidence it’s real: 68% of U.S. teens feel a lot or some pressure to get good grades.
+- Why it matters (impact): If my project works, it could help students who need extra support with classwork and homework. StudyBuddy is meant to add support for teachers, not replace them.
+- Evidence it’s real: 68% of U.S. teens feel a lot or some pressure to get good grades. Source: https://www.pewresearch.org/social-trends/2025/03/13/pressures-teens-are-facing/
 - What people told me: Person A: "What I do is study more and write down things in my notebook so I can remember."
 ## My solution
-- My AI’s job: My AI helps by helping people with their homework, which works better than teachers helping students because a teacher doesn't know how the kid understands thing and the AI would know and it would make the kid's life easier. They would have to fill out a survey in the beginning
+- My AI’s job: StudyBuddy gives students personalized hints and explanations for homework. Students fill out a short survey so the explanations can match their grade and preferred learning style.
 - Tools that already exist, and how mine is different: Quizlet already exists but it doesn't include a interactive chat that would help you study.
 - Safety plan: The AI might give the incorrect explanation or answer. The project will warn the student about using this information.
 ## My MVP features (build these first, in this order)
@@ -42,7 +42,7 @@ How the student learns best: For example, examples, pictures, steps, or simple w
 Reliable school sources: The student’s textbook, class notes, teacher instructions, Khan Academy, government websites, or university websites.
 The student’s own attempt: StudyBuddy should look at what they tried before giving help.
 Safety information: It should never invent facts. If it is unsure, it should say so and suggest asking a teacher.
-- Rules it must follow: Give answers it is unsure about as if they are true.
+- Rules it must follow: Never present guesses as facts. If unsure, say so and suggest checking with a teacher.
 Help a student cheat, copy, or submit work they did not understand.
 Ask for unnecessary private information, passwords, or exact home addresses.
 Share a student’s messages, survey answers, or school information without permission.
