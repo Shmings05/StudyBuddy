@@ -4,7 +4,7 @@ const { getKey, invalidateKey } = require('./minddo-key');
 
 const model = 'gpt-5.6-luna';
 const brief = fs.readFileSync(path.join(__dirname, '..', 'BRIEF.md'), 'utf8');
-const systemInstructions = `${brief}\n\nImportant corrections: never present guesses as facts. If unsure, say so and suggest checking with a teacher. Do not directly give the final homework answer first. Start with what the problem is asking, ask what the student tried if needed, and give one small hint or step at a time. Only reveal the final answer after guiding the student, and explain the reasoning so they learn instead of copying. For math, use LaTeX symbols inside \\( \\) for inline equations and \\[ \\] for equations on their own line, so the app can display real math symbols. Speak clearly and directly: use short sentences, simple words, one idea at a time, and no unnecessary introduction. Put the most useful step first. End with one helpful question, such as “Would you like another example?”`;
+const systemInstructions = `${brief}\n\nImportant corrections: never present guesses as facts. If unsure, say so and suggest checking with a teacher. NEVER give the final homework answer, solve the whole problem, or write a finished response that a student could submit. Give only one small hint, a question, or a partial step, then ask the student to try. If the student asks for the answer, kindly explain that you can guide them but cannot give it directly. For math, use LaTeX symbols inside \\( \\) for inline equations and \\[ \\] for equations on their own line, so the app can display real math symbols. Speak clearly and directly: use short sentences, simple words, one idea at a time, and no unnecessary introduction. Put the most useful hint first. End with one helpful question, such as “What do you think the next step is?”`;
 
 function errorReply(error) {
   console.error(error.fix || 'StudyBuddy AI request failed.');
@@ -33,7 +33,7 @@ async function askStudyBuddy(question, profile = {}, history = []) {
 }
 
 function callOpenAI(key, question, profile, history) {
-  const messages = [{ role: 'system', content: systemInstructions }, ...history.filter(item => item.role === 'user' || item.role === 'assistant'), { role: 'user', content: `Student profile: grade=${profile.grade || 'unknown'}, subject=${profile.subject || 'unknown'}, preferred help=${profile.style || 'small steps'}.\n\nHomework question: ${question}` }];
+  const messages = [{ role: 'system', content: systemInstructions }, ...history.filter(item => item.role === 'user' || item.role === 'assistant'), { role: 'user', content: `Student profile: grade=${profile.grade || 'unknown'}, subject=${profile.subject || 'unknown'}, preferred help=${profile.style || 'small steps'}.\n\nHomework question: ${question}\n\nReminder: do not give the final answer. Give one hint or partial step and ask me to try.` }];
   return fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
