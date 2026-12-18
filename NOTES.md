@@ -54,6 +54,7 @@ OpenAI model with “luna” in its name: gpt-5.6-luna
 ## Competition readiness
 - Added README.md with the demo steps, safety plan, privacy limits, and Vercel setup.
 - Corrected BRIEF.md so the safety rules are clear and StudyBuddy is described as support for teachers, not a replacement.
+- Added a competition-ready visual polish pass with stronger hierarchy, contrast, spacing, and mobile layout.
 
 ## Next
 - Add a student-facing warning when an answer may need teacher checking.
